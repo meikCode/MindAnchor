@@ -1,46 +1,36 @@
-# MindAnchor – iOS-Merkliste zur Entlastung des Arbeitsgedächtnisses
+# MindAnchor: iOS-Merkliste mit SwiftUI und SwiftData
 
-MindAnchor ist eine native iOS-Anwendung, die im Rahmen des IU-Moduls **Apple Mobile Solution Development II (DLAMSD02)** für die Aufgabenstellung 2 (*„In der App ist aus dem Kopf“*) entwickelt wurde.
+MindAnchor ist eine native iOS-App für das IU-Modul **Apple Mobile Solution Development II (DLAMSD02)**, Aufgabenstellung 2 (*„In der App ist aus dem Kopf“*).
 
-Die Anwendung ermöglicht das blitzschnelle Festhalten, Strukturieren und Priorisieren von Gedanken, Aufgaben und Fristen, um das Arbeitsgedächtnis im studentischen und beruflichen Alltag gezielt zu entlasten (*Cognitive Offloading*).
+Die App hilft dabei, Notizen, Aufgaben und Fristen schnell festzuhalten, nach Priorität zu ordnen und unterwegs mit einer Hand zu verwalten.
 
----
+## Hauptfunktionen
 
-## 📱 Hauptfunktionen
+* **Merkliste:** Startansicht mit Kategorie-Filterchips, Echtzeitsuche (`.searchable()`) sowie Wischgesten zum Abhaken und Löschen (mit Bestätigung bei Teilaufgaben).
+* **SwiftData-Persistenz:** Lokale Speicherung mit `MemoItem`, `CategoryTag` und `SubtaskItem` inklusive Kaskadenlöschung (`deleteRule: .cascade`). Standardkategorien werden beim ersten Start automatisch angelegt.
+* **Subtask-Checklisten:** Teilaufgaben pro Eintrag mit Fortschrittsanzeige.
+* **Eisenhower-Matrix:** Vier nach Dringlichkeit und Wichtigkeit sortierte Karten mit direkter Verknüpfung zur Detailansicht.
+* **Statistik mit Swift Charts:** Kennzahlenkarten, vertikales Säulendiagramm für offene Aufgaben nach Priorität und Donut-Chart mit Kategorie-Legende.
+* **Lokale Erinnerungen:** Terminbenachrichtigungen über `UserNotifications`, die beim Erledigen oder Löschen automatisch storniert werden.
+* **Barrierefreiheit:** Dynamic Type, Dark Mode, VoiceOver-Labels und Trefferflächen ab 44x44 pt.
 
-* **Übersichtliche Merkliste:** Dynamische Startansicht mit horizontalen Kategorie-Filterchips, Echtzeit-Volltextsuche (`.searchable()`) und Wischgesten für Statuswechsel und Löschaktionen.
-* **Relationale Datenhaltung mit SwiftData:** Transaktionale Persistenz mit relational verknüpften Entitäten (`MemoItem`, `CategoryTag`, `SubtaskItem`) und automatischer Löschkaskade (`deleteRule: .cascade`).
-* **Subtask-Checklisten:** Beliebig viele Teilaufgaben pro Eintrag mit dynamischer Fortschrittsanzeige.
-* **4-Quadranten-Eisenhower-Matrix:** Visuelle Priorisierung nach Wichtigkeit und Dringlichkeit (Q1: Sofort erledigen, Q2: Planen, Q3: Delegieren, Q4: Eliminieren).
-* **Statistik-Dashboard mit Swift Charts:** Interaktive Donut- und Balkendiagramme zur Auswertung der Erledigungsquote und Kategorieverteilung.
-* **Lokale Terminerinnerungen:** Asynchrone Benachrichtigungen bei Fälligkeit via `UserNotifications`.
-* **Barrierefreiheit & Human Interface Guidelines:** Volle Unterstützung für Dynamic Type, Dark Mode, VoiceOver-Labels und Touch-Targets $\ge 44 \times 44\,\text{pt}$.
+## Technische Eckdaten
 
----
+* **Plattform:** iOS 17.0+ (getestet im iPhone 17 Pro Simulator unter iOS 26.0.1)
+* **Stack:** Swift 5.9, SwiftUI, SwiftData, Swift Charts, UserNotifications, `@Observable`, `@MainActor`
+* **Tests:** 16 XCTest-Methoden mit 59 Assertions (Modelle, Relationen, Persistenz & Kaskadenlöschung, Filter, Suche, Sortierung, Quadranten)
 
-## 🛠️ Technische Spezifikationen
+## Bauen und Ausführen
 
-* **Plattform:** iOS 17.0+ (getestet bis iOS 26 SDK / iPhone 17 Pro)
-* **Sprache & Frameworks:** Swift 5.9, SwiftUI, SwiftData, Swift Charts, UserNotifications, Swift Concurrency (`@MainActor`)
-* **Architektur:** Model-View-ViewModel (MVVM) mit `@Observable`-Makro
-* **Testabdeckung:** 16 automatisierte XCTest-Unittests mit 59 Assertions (Modelle, Relationen, SwiftData-Persistenz & Löschkaskade, ViewModels, Sortierung, Filterung, Quadranten)
-
----
-
-## 🚀 Bauen und Ausführen
-
-1. **Voraussetzungen:** macOS mit Xcode 15+ (getestet mit Xcode 16/26 auf iOS 17.0+ Simulator).
-2. **Projekt öffnen:** `MindAnchor.xcodeproj` direkt in Xcode öffnen (`open MindAnchor.xcodeproj`).
-3. **Ausführen:** Im Xcode-Target `MindAnchor` wählen und auf einem iOS-Simulator (z. B. iPhone 17 Pro / iPhone 16) starten (`Cmd + R`).
-4. **Tests ausführen:** `Cmd + U` in Xcode oder via Terminal:
+1. `MindAnchor.xcodeproj` in Xcode öffnen (`open MindAnchor.xcodeproj`).
+2. Target `MindAnchor` auf einem iOS-Simulator (ab iOS 17.0) starten (`Cmd + R`).
+3. Tests ausführen (`Cmd + U`) oder im Terminal:
    ```bash
    xcodebuild test -project MindAnchor.xcodeproj -scheme MindAnchor -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
    ```
 
----
+## Autor
 
-## 👤 Autor
-
-* **Studierender:** Meik Eisenbraun (Matrikelnummer: IU14121268)
+* **Studierender:** Meik Eisenbraun (IU14121268)
 * **Studiengang:** B.Sc. Software Development, IU Internationale Hochschule
 * **Modul:** Apple Mobile Solution Development II (DLAMSD02)
