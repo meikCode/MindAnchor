@@ -102,6 +102,23 @@ public struct SampleData {
         }
     }
 
+    /// Legt bei leerer Datenbank die vier Standardkategorien an, damit Picker,
+    /// Filter-Chips und Auswertungen beim ersten Start direkt nutzbar sind.
+    public static func ensureDefaultCategories(in context: ModelContext) {
+        let descriptor = FetchDescriptor<CategoryTag>()
+        let existingCount = (try? context.fetchCount(descriptor)) ?? 0
+        guard existingCount == 0 else { return }
+
+        let defaults = [
+            CategoryTag(name: "Studium", colorHex: "#007AFF", iconName: "book.fill"),
+            CategoryTag(name: "Arbeit", colorHex: "#34C759", iconName: "briefcase.fill"),
+            CategoryTag(name: "Privat", colorHex: "#AF52DE", iconName: "house.fill"),
+            CategoryTag(name: "Gesundheit", colorHex: "#FF9500", iconName: "heart.fill")
+        ]
+        defaults.forEach { context.insert($0) }
+        try? context.save()
+    }
+
     public static func populateSampleData(into context: ModelContext) {
         let catDescriptor = FetchDescriptor<CategoryTag>()
         let existingCats = (try? context.fetch(catDescriptor)) ?? []

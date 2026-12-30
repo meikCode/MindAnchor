@@ -18,7 +18,9 @@ struct MindAnchorApp: App {
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            let container = try ModelContainer(for: schema, configurations: [modelConfiguration])
+            SampleData.ensureDefaultCategories(in: container.mainContext)
+            return container
         } catch {
             fatalError("Konnte ModelContainer nicht initialisieren: \(error)")
         }
