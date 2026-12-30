@@ -116,15 +116,23 @@ public struct EisenhowerMatrixView: View {
                     .padding(.vertical, 4)
             } else {
                 ForEach(items.prefix(4)) { item in
-                    HStack {
-                        Image(systemName: "circle")
-                            .font(.caption2)
-                            .foregroundColor(.secondary)
-                        Text(item.title)
-                            .font(.caption)
-                            .lineLimit(1)
-                        Spacer()
+                    NavigationLink(destination: MemoDetailView(item: item)) {
+                        HStack {
+                            Image(systemName: "circle")
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                            Text(item.title)
+                                .font(.caption)
+                                .foregroundColor(.primary)
+                                .lineLimit(1)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                        }
+                        .padding(.vertical, 2)
                     }
+                    .buttonStyle(.plain)
                 }
                 if items.count > 4 {
                     Text("+ \(items.count - 4) weitere Aufgaben")

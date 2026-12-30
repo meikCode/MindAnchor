@@ -13,7 +13,7 @@ import SwiftData
 public struct StatisticsChartView: View {
     @Environment(\.dismiss) private var dismiss
     @Query private var allMemos: [MemoItem]
-    @Query private var categories: [CategoryTag]
+    @Query(sort: \CategoryTag.name) private var categories: [CategoryTag]
 
     public init() {}
 
@@ -37,9 +37,9 @@ public struct StatisticsChartView: View {
     public var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: 12) {
                     // KPI-Karten
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         kpiCard(title: "Gesamt", value: "\(allMemos.count)", subtitle: "Einträge", color: .blue)
                         kpiCard(title: "Erledigt", value: "\(Int(completionRate * 100))%", subtitle: "\(completedCount) von \(allMemos.count)", color: .green)
                         kpiCard(title: "Offen", value: "\(openCount)", subtitle: "Aktiv", color: .orange)
@@ -48,9 +48,9 @@ public struct StatisticsChartView: View {
                     .padding(.horizontal)
 
                     // Chart 1: Verteilung nach Prioritäten
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Verteilung nach Priorität")
-                            .font(.headline)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Offene Aufgaben nach Priorität")
+                            .font(.subheadline.weight(.semibold))
 
                         Chart {
                             ForEach(PriorityLevel.allCases) { prio in
@@ -69,17 +69,17 @@ public struct StatisticsChartView: View {
                                 }
                             }
                         }
-                        .frame(height: 180)
+                        .frame(height: 140)
                     }
-                    .padding()
+                    .padding(12)
                     .background(Color(.secondarySystemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(.horizontal)
 
                     // Chart 2: Kategorie-Aufteilung
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 6) {
                         Text("Verteilung nach Kategorien")
-                            .font(.headline)
+                            .font(.subheadline.weight(.semibold))
 
                         if categories.isEmpty || allMemos.isEmpty {
                             Text("Keine ausreichenden Kategoriedaten vorhanden.")
@@ -101,15 +101,44 @@ public struct StatisticsChartView: View {
                                     }
                                 }
                             }
-                            .frame(height: 180)
+                            .frame(height: 135)
+
+                            let activeCategories = categories.compactMap { cat -> (CategoryTag, Int)? in
+                                let count = allMemos.filter { $0.category?.id == cat.id }.count
+                                return count > 0 ? (cat, count) : nil
+                            }
+                            if !activeCategories.isEmpty {
+                                LazyVGrid(
+                                    columns: [GridItem(.flexible()), GridItem(.flexible())],
+                                    alignment: .leading,
+                                    spacing: 6
+                                ) {
+                                    ForEach(activeCategories, id: \.0.id) { cat, count in
+                                        HStack(spacing: 6) {
+                                            Circle()
+                                                .fill(cat.color)
+                                                .frame(width: 8, height: 8)
+                                            Text(cat.name)
+                                                .font(.caption)
+                                                .foregroundColor(.primary)
+                                                .lineLimit(1)
+                                            Spacer(minLength: 4)
+                                            Text("\(count)")
+                                                .font(.caption.weight(.semibold))
+                                                .foregroundColor(.secondary)
+                                        }
+                                    }
+                                }
+                                .padding(.top, 4)
+                            }
                         }
                     }
-                    .padding()
+                    .padding(12)
                     .background(Color(.secondarySystemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(.horizontal)
                 }
-                .padding(.vertical)
+                .padding(.vertical, 8)
             }
             .navigationTitle("Statistik & Übersicht")
             .navigationBarTitleDisplayMode(.inline)
@@ -122,12 +151,12 @@ public struct StatisticsChartView: View {
     }
 
     private func kpiCard(title: String, value: String, subtitle: String, color: Color) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 2) {
             Text(title)
                 .font(.caption)
                 .foregroundColor(.secondary)
             Text(value)
-                .font(.title)
+                .font(.title2)
                 .fontWeight(.bold)
                 .foregroundColor(color)
             Text(subtitle)
@@ -135,7 +164,7 @@ public struct StatisticsChartView: View {
                 .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
+        .padding(12)
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
