@@ -63,10 +63,10 @@ public enum PriorityLevel: Int, Codable, CaseIterable, Comparable, Sendable, Ide
     /// Eisenhower-Quadrant als lesbare Beschriftung für EisenhowerMatrixView.
     public var quadrant: String {
         switch (isUrgent, isImportant) {
-        case (true,  true):  return "I – Sofort erledigen"
-        case (false, true):  return "II – Einplanen"
-        case (true,  false): return "III – Delegieren"
-        case (false, false): return "IV – Eliminieren"
+        case (true,  true):  return "Q1: Sofort erledigen (Dringend & Wichtig)"
+        case (false, true):  return "Q2: Terminieren & Planen (Wichtig, nicht dringend)"
+        case (true,  false): return "Q3: Delegieren / Automatisieren"
+        case (false, false): return "Q4: Eliminieren (Weder dringend noch wichtig)"
         }
     }
 

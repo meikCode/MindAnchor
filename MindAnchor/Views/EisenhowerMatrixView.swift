@@ -43,7 +43,7 @@ public struct EisenhowerMatrixView: View {
 
                     // Quadrant 1: Dringend & Wichtig
                     quadrantBox(
-                        title: "Q1: Sofort erledigen (Dringend & Wichtig)",
+                        title: PriorityLevel.urgent.quadrant,
                         color: .red,
                         items: doFirstItems,
                         description: "Krisen, akute Deadlines, kritische Meilensteine"
@@ -51,7 +51,7 @@ public struct EisenhowerMatrixView: View {
 
                     // Quadrant 2: Nicht dringend & Wichtig
                     quadrantBox(
-                        title: "Q2: Terminieren & Planen (Wichtig, nicht dringend)",
+                        title: PriorityLevel.high.quadrant,
                         color: .blue,
                         items: scheduleItems,
                         description: "Strategie, Lernen, Weiterbildung, Prävention"
@@ -59,7 +59,7 @@ public struct EisenhowerMatrixView: View {
 
                     // Quadrant 3: Dringend & Nicht wichtig
                     quadrantBox(
-                        title: "Q3: Delegieren / Automatisieren",
+                        title: PriorityLevel.medium.quadrant,
                         color: .orange,
                         items: delegateItems,
                         description: "Unterbrechungen, Routineaufgaben"
@@ -67,7 +67,7 @@ public struct EisenhowerMatrixView: View {
 
                     // Quadrant 4: Nicht dringend & Nicht wichtig
                     quadrantBox(
-                        title: "Q4: Eliminieren (Weder dringend noch wichtig)",
+                        title: PriorityLevel.low.quadrant,
                         color: .gray,
                         items: eliminateItems,
                         description: "Zeitfresser, irrelevante Notizen"
