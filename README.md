@@ -23,7 +23,7 @@ Die Anwendung ermöglicht das blitzschnelle Festhalten, Strukturieren und Priori
 * **Plattform:** iOS 17.0+ (getestet bis iOS 26 SDK / iPhone 17 Pro)
 * **Sprache & Frameworks:** Swift 5.9, SwiftUI, SwiftData, Swift Charts, UserNotifications, Swift Concurrency (`@MainActor`)
 * **Architektur:** Model-View-ViewModel (MVVM) mit `@Observable`-Makro
-* **Testabdeckung:** 16 automatisierte XCTest-Unittests mit 61 Assertions (Modelle, Relationen, SwiftData-Persistenz & Löschkaskade, ViewModels, Sortierung, Filterung, Quadranten)
+* **Testabdeckung:** 16 automatisierte XCTest-Unittests mit 59 Assertions (Modelle, Relationen, SwiftData-Persistenz & Löschkaskade, ViewModels, Sortierung, Filterung, Quadranten)
 
 ---
 
