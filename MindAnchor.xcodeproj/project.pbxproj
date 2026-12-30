@@ -200,11 +200,11 @@
 				};
 			};
 			buildConfigurationList = C830082E5917AE1D5FCEC310 /* Build configuration list for PBXProject "MindAnchor" */;
-			developmentRegion = en;
+			developmentRegion = de;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
-				en,
+				de,
 			);
 			mainGroup = 8CA46C8FE989522A4C97684A;
 			minimizedProjectReferenceProxies = 1;

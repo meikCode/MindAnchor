@@ -37,7 +37,7 @@ public struct SampleData {
             // Beispiel 1 (Q1: Dringend & Wichtig): Projektbericht DLAMSD02
             let memo1 = MemoItem(
                 title: "Projektbericht DLAMSD02 fertigstellen",
-                notes: "10 Seiten Fließtext, SwiftData-Architektur und Testergebnisse dokumentieren.",
+                notes: "Architektur, Umsetzung und XCTest-Ergebnisse dokumentieren.",
                 dueDate: Calendar.current.date(byAdding: .day, value: 2, to: Date()),
                 priority: .urgent,
                 category: catStudium
