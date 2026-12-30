@@ -21,7 +21,7 @@ public final class MemoItem {
     public var isCompleted: Bool
     public var completedAt: Date?
     // Nachträglich für lokale Mitteilungen via UNUserNotificationCenter ergänzt
-    public var hasReminder: Bool
+    public var hasReminder: Bool = false
 
     @Relationship
     public var category: CategoryTag?

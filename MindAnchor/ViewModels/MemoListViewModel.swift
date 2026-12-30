@@ -32,6 +32,7 @@ public enum EisenhowerQuadrant: String, CaseIterable, Identifiable {
 
 /// ViewModel zur Verwaltung von Filter-, Such- und Sortierzuständen der Merkliste.
 @Observable
+@MainActor
 public final class MemoListViewModel {
     public var searchText: String = ""
     public var selectedCategory: CategoryTag? = nil

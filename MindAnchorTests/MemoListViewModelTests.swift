@@ -8,6 +8,7 @@
 import XCTest
 @testable import MindAnchor
 
+@MainActor
 final class MemoListViewModelTests: XCTestCase {
 
     var viewModel: MemoListViewModel!
