@@ -107,22 +107,25 @@ public struct AddMemoView: View {
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedTitle.isEmpty else { return }
 
+        let effectiveReminder = hasDueDate ? hasReminder : false
         let item = MemoItem(
             title: trimmedTitle,
             notes: notes.trimmingCharacters(in: .whitespacesAndNewlines),
             dueDate: hasDueDate ? dueDate : nil,
             priority: selectedPriority,
-            hasReminder: hasReminder,
+            hasReminder: effectiveReminder,
             category: selectedCategory
         )
 
         modelContext.insert(item)
 
-        if hasReminder && hasDueDate {
+        if effectiveReminder {
             Task {
                 let granted = await NotificationManager.shared.requestAuthorization()
                 if granted {
                     NotificationManager.shared.scheduleReminder(for: item)
+                } else {
+                    item.hasReminder = false
                 }
             }
         }

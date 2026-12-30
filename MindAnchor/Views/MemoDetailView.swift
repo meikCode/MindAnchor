@@ -179,7 +179,8 @@ public struct MemoDetailView: View {
     private func addSubtask() {
         let trimmed = newSubtaskTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        let sub = SubtaskItem(title: trimmed, orderIndex: item.subtaskList.count)
+        let nextIndex = (item.subtaskList.map(\.orderIndex).max() ?? -1) + 1
+        let sub = SubtaskItem(title: trimmed, orderIndex: nextIndex)
         sub.memo = item
         if item.subtasks == nil { item.subtasks = [] }
         item.subtasks?.append(sub)

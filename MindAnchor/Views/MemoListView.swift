@@ -12,6 +12,7 @@ import SwiftData
 public struct MemoListView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var viewModel = MemoListViewModel()
+    @State private var memoPendingDeletion: MemoItem?
 
     @Query private var allMemos: [MemoItem]
     @Query(sort: \CategoryTag.name) private var categories: [CategoryTag]
@@ -36,16 +37,12 @@ public struct MemoListView: View {
                         ForEach(filteredMemos) { item in
                             NavigationLink(destination: MemoDetailView(item: item)) {
                                 MemoRowView(item: item, onToggleCompletion: {
-                                    withAnimation {
-                                        item.toggleCompletion()
-                                    }
+                                    toggleCompletion(for: item)
                                 })
                             }
                             .swipeActions(edge: .leading) {
                                 Button {
-                                    withAnimation {
-                                        item.toggleCompletion()
-                                    }
+                                    toggleCompletion(for: item)
                                 } label: {
                                     Label(item.isCompleted ? "Wiedereröffnen" : "Erledigt", systemImage: item.isCompleted ? "arrow.uturn.backward" : "checkmark")
                                 }
@@ -54,7 +51,11 @@ public struct MemoListView: View {
                             // Feedback P2: confirmationDialog schützt vor versehentlichem Löschen verknüpfter Subtasks
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                 Button(role: .destructive) {
-                                    deleteMemo(item)
+                                    if item.subtaskList.isEmpty {
+                                        deleteMemo(item)
+                                    } else {
+                                        memoPendingDeletion = item
+                                    }
                                 } label: {
                                     Label("Löschen", systemImage: "trash")
                                 }
@@ -65,6 +66,25 @@ public struct MemoListView: View {
                 }
             }
             .searchable(text: $viewModel.searchText, prompt: "Aufgaben, Notizen oder Tags suchen...")
+            .confirmationDialog(
+                "Notiz löschen?",
+                isPresented: Binding(
+                    get: { memoPendingDeletion != nil },
+                    set: { if !$0 { memoPendingDeletion = nil } }
+                ),
+                titleVisibility: .visible,
+                presenting: memoPendingDeletion
+            ) { item in
+                Button("Löschen", role: .destructive) {
+                    deleteMemo(item)
+                    memoPendingDeletion = nil
+                }
+                Button("Abbrechen", role: .cancel) {
+                    memoPendingDeletion = nil
+                }
+            } message: { _ in
+                Text("Verknüpfte Teilaufgaben werden ebenfalls entfernt.")
+            }
             .navigationTitle("MindAnchor")
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
@@ -170,6 +190,17 @@ public struct MemoListView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
             Spacer()
+        }
+    }
+
+    private func toggleCompletion(for item: MemoItem) {
+        withAnimation {
+            item.toggleCompletion()
+            if item.isCompleted {
+                NotificationManager.shared.cancelReminder(for: item)
+            } else if item.hasReminder, item.dueDate != nil {
+                NotificationManager.shared.scheduleReminder(for: item)
+            }
         }
     }
 
